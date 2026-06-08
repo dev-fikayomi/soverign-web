@@ -1,7 +1,9 @@
 import { useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import { ArrowRight, ChevronDown, Menu, X } from 'lucide-react'
-import { LogoFull } from './Decorations'
+// Use public asset path for logo
+
+
 
 const links = [
   { label: 'Home', to: '/' },
@@ -20,7 +22,7 @@ export default function Navbar() {
       <div className="container-x flex items-center justify-between py-5">
         {/* Logo */}
         <Link to="/" className="shrink-0">
-          <LogoFull />
+          <img src="/Assets/SoverrAsset.png" alt="Sovereign logo" className="h-8 w-auto" />
         </Link>
 
         {/* Desktop pill nav */}

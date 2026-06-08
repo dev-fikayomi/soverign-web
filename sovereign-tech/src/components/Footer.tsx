@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 import { Facebook, Github, Twitter } from 'lucide-react'
-import { LogoMark } from './Decorations'
+
 
 const usefulLinks = [
   { label: 'Who We Are', to: '/who-we-are' },
@@ -30,10 +30,13 @@ export default function Footer() {
         <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
           {/* Brand */}
           <div className="lg:pr-8">
-            <Link to="/" className="flex items-center gap-2">
-              <LogoMark className="h-8 w-8" />
-              <span className="font-display text-xl font-bold">Sovereign Tech</span>
-            </Link>
+             {/* Logo */}
+        <Link to="/" className="shrink-0">
+          <img src="/Assets/SoverrAsset.png" alt="Sovereign logo" className="h-8 w-auto" />
+           <span className="font-display text-xl font-bold">Sovereign Tech</span>
+        </Link>
+
+          
             <p className="mt-4 max-w-xs text-sm leading-relaxed text-muted">
               At Sovereign Technology and Innovation Limited, our big idea is to revolutionize access
               to essentials for working individual

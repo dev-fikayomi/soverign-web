@@ -31,13 +31,14 @@ export default function WhoWeAre() {
   return (
     <>
       {/* Header */}
-      <section className="relative overflow-hidden bg-hero-radial">
+      <section className="relative overflow-hidden bg-hero-radial py-5">
         <TriangleShape className="absolute right-10 top-24 h-14 w-14 animate-float" />
         <PlusShape className="absolute left-8 top-40 h-8 w-8" />
         <Reveal className="container-x py-14 text-center">
           <p className="section-eyebrow">Home/About</p>
           <h1 className="mt-2 font-display text-4xl font-extrabold sm:text-5xl">Who We Are</h1>
-          <p className="mx-auto mt-5 max-w-2xl text-muted">
+          <p className="mx-auto mt-5 mb-5
+           max-w-2xl text-muted">
             Sovereign Tech &amp; Innovations was founded on a simple belief: technology should empower
             progress, not complicate it. Guided by experienced professionals, we focus on delivering
             solutions rooted in clarity, innovation, and trust — helping organizations grow, adapt,
@@ -48,9 +49,9 @@ export default function WhoWeAre() {
 
       {/* About + photos */}
       <section className="bg-hero-radial">
-        <div className="container-x grid gap-12 pb-20 md:grid-cols-2">
+        <div className="container-x grid gap-12 pb-20 md:grid-cols-2 mt-5">
           <Reveal>
-            <h2 className="font-display text-2xl font-bold sm:text-3xl">Everything About Sovereign</h2>
+            <h2 className="font-display text-2xl font-bold sm:text-3xl mt-5">Everything About Sovereign</h2>
             <div className="mt-6 space-y-5 text-justify text-sm leading-relaxed text-muted">
               <p>
                 At Sovereign Technology and Innovation Limited, our guiding principle is the
@@ -71,16 +72,30 @@ export default function WhoWeAre() {
               </p>
             </div>
           </Reveal>
-          <motion.div
-            className="relative"
-            initial={{ opacity: 0, x: 40 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, amount: 0.3 }}
-            transition={{ duration: 0.7, ease: [0.21, 0.5, 0.3, 1] }}
-          >
-            <TeamPhoto className="h-56 w-full" />
-            <TeamPhoto className="absolute -bottom-16 right-0 h-56 w-[85%] shadow-2xl" />
-          </motion.div>
+         <motion.div
+  className="relative mt-5"
+  initial={{ opacity: 0, x: 40 }}
+  whileInView={{ opacity: 1, x: 0 }}
+  viewport={{ once: true, amount: 0.3 }}
+  transition={{ duration: 0.7, ease: [0.21, 0.5, 0.3, 1] }}
+>
+  {/* pb on desktop reserves room for the overlapping image so it isn't clipped */}
+  <div className="relative md:pb-24">
+    {/* Main image */}
+    <img
+      src="/Assets/unsplash_HrytTCnKPNI.png"
+      alt="Sovereign team"     
+      className="h-64 w-full rounded-2xl object-cover md:h-72 md:w-[88%]"
+    />
+
+    {/* Overlapping image — desktop only */}
+    <img
+      src="/Assets/unsplash_HrytTCnKPNI.png"
+      alt="Sovereign team detail"
+      className="absolute bottom-0 right-0 hidden h-56 w-[72%] rounded-2xl object-cover shadow-2xl ring-[6px] ring-[#0a1230] md:block"
+    />
+  </div>
+</motion.div>
         </div>
       </section>
 

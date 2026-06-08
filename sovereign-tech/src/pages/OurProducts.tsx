@@ -1,52 +1,13 @@
 import { Link } from 'react-router-dom'
 import { ArrowUpRight, Home as HomeIcon, CalendarCheck, ShieldCheck, Headphones } from 'lucide-react'
-import { PlusShape, TriangleShape, GreenRibbon, RibbonShape } from '../components/Decorations'
+import { GreenRibbon, RibbonShape } from '../components/Decorations'
 import InquiryCTA from '../components/InquiryCTA'
 import { Reveal, Stagger, StaggerItem, motion } from '../components/Motion'
 
 function ProductHero() {
   return (
-    <div className="relative overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-br from-navy-700 via-navy-800 to-navy-900 p-8 md:p-12">
-      <TriangleShape className="absolute -right-2 top-1/2 h-12 w-12 -translate-y-1/2" />
-      <PlusShape className="absolute left-2 top-1/2 h-7 w-7" />
-      <div className="grid items-center gap-8 md:grid-cols-2">
-        <div>
-          <div className="flex items-center gap-2 text-sm font-semibold text-white/70">
-            <span className="text-brand-orange">SOVEREIGN</span> TECH &amp; INNOVATION
-          </div>
-          <p className="mt-6 text-xs font-semibold uppercase tracking-widest text-fuchsia-300">
-            Our Product
-          </p>
-          <div className="mt-2 flex items-center gap-3">
-            <span className="rounded-lg bg-fuchsia-500/20 p-2">
-              <HomeIcon className="h-6 w-6 text-fuchsia-300" />
-            </span>
-            <h3 className="font-display text-3xl font-extrabold">Go Shortlet</h3>
-          </div>
-          <p className="mt-4 max-w-sm text-sm text-muted">
-            The smart way to find, book, and experience the finest shortlets across Nigeria and
-            beyond.
-          </p>
-          <div className="mt-6 flex flex-wrap gap-5 text-xs text-white/70">
-            {(
-              [
-                { Icon: HomeIcon, t: 'Verified Properties' },
-                { Icon: CalendarCheck, t: 'Instant Booking' },
-                { Icon: ShieldCheck, t: 'Secure Payments' },
-                { Icon: Headphones, t: '24/7 Support' },
-              ] as const
-            ).map(({ Icon, t }) => (
-              <span key={t} className="flex items-center gap-1.5">
-                <Icon className="h-4 w-4 text-fuchsia-300" /> {t}
-              </span>
-            ))}
-          </div>
-          <p className="mt-8 text-[11px] text-white/40">Innovating today. Empowering tomorrow.</p>
-        </div>
-        <div className="relative h-56 rounded-xl border border-white/10 bg-white/5 md:h-72">
-          <div className="absolute inset-4 rounded-lg bg-gradient-to-br from-fuchsia-500/20 to-navy-900" />
-        </div>
-      </div>
+    <div className="relative">
+      <img src="/Assets/figure.png" alt="Product figure" className="w-full h-auto rounded-2xl object-cover" />
     </div>
   )
 }
@@ -54,12 +15,14 @@ function ProductHero() {
 function ProductFeature({
   name,
   reverse,
+  phoneImage,
 }: {
   name: 'Foodbank' | 'Go Shortlet'
   reverse?: boolean
+  phoneImage?: string
 }) {
   const body =
-    "Foodbank ensures uninterrupted nutrition, shielding you from financial uncertainty. Our flexible loans provide stable access to wholesome meals, unaffected by life's financial ups and downs. Foodbank ensures uninterrupted nutrition, shielding you from financial uncertainty. Our flexible loans provide stable access to wholesome meals, unaffected by life's financial ups and downs. Foodbank ensures uninterrupted nutrition, shielding you from financial uncertainty. Our flexible loans provide stable access to wholesome meals, unaffected by life's financial ups and downs."
+    "Foodbank ensures uninterrupted nutrition, shielding you from financial uncertainty. Our outright provisions grant stable access to wholesome meals, unaffected by life's financial ups and downs. Foodbank ensures uninterrupted nutrition, shielding you from financial uncertainty. Our outright provisions grant stable access to wholesome meals, unaffected by life's financial ups and downs. Foodbank ensures uninterrupted nutrition, shielding you from financial uncertainty. Our outright provisions grant stable access to wholesome meals, unaffected by life's financial ups and downs"
   const text = (
     <div className="flex-1">
       <div className="flex items-center gap-3">
@@ -75,22 +38,16 @@ function ProductFeature({
         </h3>
       </div>
       <p className="mt-6 text-sm leading-relaxed text-muted">{body}</p>
-      <button className="btn-orange mt-6">More</button>
+    
     </div>
   )
   const phone = (
     <div className="flex flex-1 justify-center">
-      <div className="relative h-[460px] w-[230px] animate-float rounded-[2.2rem] border-[6px] border-navy-600 bg-navy-900 shadow-2xl">
-        <div className="absolute left-1/2 top-2 h-1.5 w-16 -translate-x-1/2 rounded-full bg-white/20" />
-        <div className="absolute inset-3 top-6 overflow-hidden rounded-2xl bg-gradient-to-b from-navy-700 to-navy-900">
-          <div className="h-24 bg-gradient-to-br from-brand-blue/40 to-fuchsia-500/30" />
-          <div className="space-y-2 p-3">
-            {[...Array(4)].map((_, i) => (
-              <div key={i} className="h-12 rounded-lg bg-white/5" />
-            ))}
-          </div>
-        </div>
-      </div>
+      <img
+        src={phoneImage ?? '/Assets/Group%201707482958.png'}
+        alt="Product preview"
+        className="h-[460px] w-[260px] rounded-[2.2rem] object-cover shadow-2xl"
+      />
     </div>
   )
   return (
@@ -129,7 +86,7 @@ export default function OurProducts() {
           <p className="mx-auto mt-5 max-w-2xl text-muted">
             Our experts will guide you in integrating innovative technology solutions that elevate
             employee satisfaction and streamline benefits administration. By leveraging cutting-edge
-            tools, you'll boost engagemen
+            tools, you'll boost engagement
           </p>
         </Reveal>
         <Reveal className="container-x pb-16" delay={0.1}>
@@ -139,8 +96,8 @@ export default function OurProducts() {
 
       <section className="bg-ink">
         <div className="container-x space-y-24 py-24">
-          <ProductFeature name="Foodbank" reverse />
-          <ProductFeature name="Go Shortlet" />
+          <ProductFeature name="Foodbank" reverse phoneImage="/Assets/Group 1707482958.png" />
+          <ProductFeature name="Go Shortlet" phoneImage="/Assets/ChatGPT Image May 7, 2026, 01_08_58 PM 1.png" />
         </div>
       </section>
 
@@ -158,15 +115,12 @@ export default function OurProducts() {
             </p>
           </Reveal>
           <div className="mt-12 grid gap-8 md:grid-cols-2">
-            <div className="h-full min-h-[420px] overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-br from-navy-700 to-navy-900">
-              <div className="flex h-full items-end justify-center gap-2 p-8">
-                {[0, 1, 2].map((i) => (
-                  <div key={i} className="flex flex-col items-center">
-                    <span className="h-14 w-14 rounded-full bg-white/15" />
-                    <span className="mt-2 h-24 w-12 rounded-t-xl bg-white/10" />
-                  </div>
-                ))}
-              </div>
+            <div className="h-full min-h-[420px] overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-br from-navy-700 to-navy-900 flex items-center justify-center p-8">
+              <img
+                src="/Assets/Frame%202147225247.png"
+                alt="Feature frame"
+                className="w-full h-auto object-cover rounded-2xl"
+              />
             </div>
             <Stagger className="space-y-3">
               {audiences.map((a) => (
